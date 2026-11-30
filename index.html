@@ -76,18 +76,23 @@ header.top{
 .brand{display:flex;align-items:baseline;gap:14px;min-width:0}
 .brand .t{font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:.04em;color:var(--ink-hi);text-transform:uppercase;white-space:nowrap}
 .brand .c{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
-nav.main{display:flex;gap:22px}
+nav.main{display:flex;gap:18px;flex-shrink:0}
 nav.main a{
-  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);padding:6px 2px;position:relative;transition:color .25s var(--ease);
+  font-family:var(--font-mono);font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);padding:10px 2px;position:relative;transition:color .25s var(--ease);
 }
 nav.main a::after{
-  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  content:"";position:absolute;left:0;bottom:3px;height:1px;width:100%;
   background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);
 }
-nav.main a:hover,nav.main a:focus-visible{color:var(--ink-hi)}
+nav.main a:hover,nav.main a:focus-visible{color:var(--gold)}
 nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
-@media(max-width:1100px){nav.main{gap:14px}nav.main a{font-size:11px;letter-spacing:.1em}}
+@media(max-width:1200px){
+  .top-in{gap:18px}
+  .brand .c{display:none}
+  nav.main{gap:12px}
+  nav.main a{font-size:12.5px;letter-spacing:.07em}
+}
 @media(max-width:960px){nav.main{display:none}.brand .c{display:none}}
 
 /* ---------- hero ---------- */
@@ -263,12 +268,12 @@ dialog.agent-modal::backdrop{background:rgba(5,1,0,.75);backdrop-filter:blur(6px
 @media(min-width:900px){
   .plan-rail{left:50%;margin-left:-.5px}
   .step{width:50%;padding:0 0 72px}
-  .step:nth-child(odd){padding-right:64px;text-align:right;margin-left:auto}
+  .step:nth-child(odd){margin-left:50%;padding-left:64px;text-align:left}
   .step:nth-child(odd) .node{left:-12px}
-  .step:nth-child(odd) .meta{justify-content:flex-end}
-  .step:nth-child(even){margin-left:50%;padding-left:64px}
-  .step:nth-child(even) .node{left:-12px}
-  .step:nth-child(odd) p{margin-left:auto}
+  .step:nth-child(even){margin-left:0;padding-right:64px;text-align:right}
+  .step:nth-child(even) .node{left:auto;right:-12px}
+  .step:nth-child(even) .meta{justify-content:flex-end}
+  .step:nth-child(even) p{margin-left:auto}
 }
 
 /* ---------- archive accordion ---------- */
@@ -304,16 +309,23 @@ dialog.agent-modal::backdrop{background:rgba(5,1,0,.75);backdrop-filter:blur(6px
 
 /* ---------- loot / metrics ---------- */
 #loot{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.loot-grid{margin-top:64px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.loot-grid{margin-top:64px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
 .loot{
-  border:1px solid var(--line);border-radius:6px;padding:30px 26px;
+  min-width:0;min-height:210px;border:1px solid var(--line);border-radius:6px;padding:30px 26px;
+  display:flex;flex-direction:column;
   background:linear-gradient(170deg, color-mix(in oklch, var(--bg) 85%, transparent), transparent);
   transition:border-color .3s var(--ease), transform .3s var(--ease);
 }
 .loot:hover{border-color:color-mix(in oklch, var(--gold) 50%, transparent);transform:translateY(-4px)}
-.loot .val{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,3.2vw,46px);line-height:1.1;min-height:1.1em;color:var(--gold);letter-spacing:.01em;white-space:nowrap}
-.loot .lbl{margin-top:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.loot .note{margin-top:6px;font-size:13px;color:var(--muted)}
+.loot .val{
+  min-height:52px;display:flex;align-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:clamp(36px,3.2vw,46px);line-height:1;
+  color:var(--gold);letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.loot .lbl{margin-top:18px;font-family:var(--font-mono);font-size:12px;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.loot .note{margin-top:auto;padding-top:14px;font-size:13px;line-height:1.45;color:var(--muted)}
+@media(min-width:680px){.loot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.loot-grid{grid-template-columns:.9fr 1.05fr 1.35fr 1fr}}
 
 /* ---------- completed operations ---------- */
 #completed{border-top:1px solid var(--line)}
@@ -324,8 +336,7 @@ dialog.agent-modal::backdrop{background:rgba(5,1,0,.75);backdrop-filter:blur(6px
   transition:border-color .3s var(--ease),transform .3s var(--ease);
 }
 .done:hover{border-color:color-mix(in oklch,var(--gold) 50%,transparent);transform:translateY(-4px)}
-.done .no{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.done h3{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.15;text-transform:uppercase;color:var(--ink-hi);margin-top:14px;overflow-wrap:anywhere}
+.done h3{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.15;text-transform:uppercase;color:var(--ink-hi);margin-top:0;overflow-wrap:anywhere}
 .done .desc{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
 .done .verdict{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink)}
 .done .status{
@@ -493,8 +504,8 @@ footer .m a:hover{color:var(--gold)}
 <section id="completed">
   <div class="wrap">
     <p class="sec-label rise">Файл 05 · Результат достигнут</p>
-    <h2 class="sec-title rise">Архив операций</h2>
-    <p class="sec-lead rise">От сложных задач — к конкретным результатам.<br>Команда не только ведёт проекты, но и доводит их до конца.</p>
+    <h2 class="sec-title rise">Следствие установило</h2>
+    <p class="sec-lead rise">Команда не только ведёт проекты, но и доводит их до конца.</p>
     <div class="done-grid" id="doneGrid"><!-- завершённые операции генерируются скриптом --></div>
   </div>
 </section>
