@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бюро особых проектов — Дело №2026</title>
-<meta name="description" content="Десять агентов. Одна миссия. Проектная команда новых ДЗО: личные дела, проектные расследования, доказательства результата.">
+<meta name="description" content="Десять агентов. Одна миссия. Проектная команда новых ДЗО: личные дела, операции в работе, доказательства результата.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23050100'/%3E%3Cpath transform='translate(3,2) scale(0.75)' fill='%23dfa54f' d='M12 3c-2 4-6 5.5-6 9a4.5 4.5 0 0 0 3.6 4.4L8 20h8l-1.6-3.6A4.5 4.5 0 0 0 18 12c0-3.5-4-5-6-9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,56 +307,67 @@ dialog.agent-modal::backdrop{background:rgba(5,1,0,.75);backdrop-filter:blur(6px
 }
 [hidden]{display:none!important}
 
-/* ---------- loot / metrics ---------- */
+/* ---------- results / loot / metrics ---------- */
 #loot{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.loot-grid{margin-top:64px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.result-grid{margin-top:48px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.result{
+  min-width:0;min-height:190px;border:1px solid color-mix(in oklch,var(--gold) 38%,var(--line));border-radius:6px;
+  padding:28px 30px;display:flex;flex-direction:column;
+  background:linear-gradient(145deg,color-mix(in oklch,var(--gold) 7%,transparent),transparent 72%);
+}
+.result-val{
+  min-height:70px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;
+  font-size:clamp(52px,5vw,68px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;
+}
+.result-label{margin-top:18px;font-family:var(--font-mono);font-size:12px;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.result-desc{margin-top:auto;padding-top:16px;font-size:15px;line-height:1.55;color:var(--muted)}
+.result.no-value .result-label{
+  min-height:70px;margin-top:0;display:flex;align-items:center;
+  font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.08;
+  letter-spacing:.02em;color:var(--ink-hi);
+}
+.loot-grid{margin-top:32px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
 .loot{
-  min-width:0;min-height:210px;border:1px solid var(--line);border-radius:6px;padding:30px 26px;
+  min-width:0;min-height:210px;border:1px solid var(--line);border-radius:6px;padding:26px 24px;
   display:flex;flex-direction:column;
   background:linear-gradient(170deg, color-mix(in oklch, var(--bg) 85%, transparent), transparent);
   transition:border-color .3s var(--ease), transform .3s var(--ease);
 }
 .loot:hover{border-color:color-mix(in oklch, var(--gold) 50%, transparent);transform:translateY(-4px)}
 .loot .val{
-  min-height:52px;display:flex;align-items:center;
-  font-family:var(--font-display);font-weight:700;font-size:clamp(36px,3.2vw,46px);line-height:1;
+  min-height:48px;display:flex;align-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:clamp(36px,3vw,44px);line-height:1;
   color:var(--gold);letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.loot .lbl{margin-top:18px;font-family:var(--font-mono);font-size:12px;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-.loot .note{margin-top:auto;padding-top:14px;font-size:13px;line-height:1.45;color:var(--muted)}
-@media(min-width:680px){.loot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){.loot-grid{grid-template-columns:.9fr 1.05fr 1.35fr 1fr}}
-
-/* ---------- completed operations ---------- */
-#completed{border-top:1px solid var(--line)}
-.done-grid{margin-top:56px;display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.done{
-  min-width:0;border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;
-  background:linear-gradient(170deg,color-mix(in oklch,var(--bg-2) 85%,transparent),transparent);
-  transition:border-color .3s var(--ease),transform .3s var(--ease);
+.loot .lbl{margin-top:14px;min-height:3.1em;font-family:var(--font-mono);font-size:12px;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.loot .note{margin-top:auto;padding-top:12px;font-size:13px;line-height:1.45;color:var(--muted)}
+@media(min-width:680px){
+  .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .loot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .loot:last-child{grid-column:1/-1;width:calc((100% - 16px)/2);justify-self:center}
 }
-.done:hover{border-color:color-mix(in oklch,var(--gold) 50%,transparent);transform:translateY(-4px)}
-.done h3{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.15;text-transform:uppercase;color:var(--ink-hi);margin-top:0;overflow-wrap:anywhere}
-.done .desc{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.done .verdict{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink)}
-.done .status{
-  margin-top:auto;padding-top:18px;
+@media(min-width:900px){
+  .loot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .loot:last-child{grid-column:2;width:auto;justify-self:stretch}
 }
-.done .status span{
-  display:inline-block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--gold);border:1px solid color-mix(in oklch, var(--gold) 50%, transparent);border-radius:999px;padding:6px 14px;
+@media(min-width:1100px){
+  .loot-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .loot{grid-column:span 3}
+  .loot:nth-child(n+5){grid-column:span 4}
 }
 
 /* ---------- backstage / quiz ---------- */
-.backstage-grid{margin-top:56px;display:grid;gap:24px;grid-template-columns:1.25fr 1fr;align-items:stretch}
-@media(max-width:900px){.backstage-grid{grid-template-columns:1fr}}
+.backstage-grid{margin-top:56px;display:grid;gap:24px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+@media(max-width:900px){.backstage-grid{grid-template-columns:minmax(0,1fr)}}
+.quiz,.bs-quotes{min-width:0}
 .quiz{border:1px solid var(--line);border-radius:8px;padding:30px;background:linear-gradient(170deg,color-mix(in oklch,var(--bg-2) 85%,transparent),transparent)}
 .quiz .q-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .quiz .q-count{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .quiz .q-score{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;color:var(--muted)}
 .quiz .q-quote{margin-top:22px;font-family:var(--font-display);font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--ink-hi);min-height:3.4em}
-.quiz .q-opts{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz .q-opts{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .quiz .q-opt{
+  min-width:0;overflow-wrap:anywhere;
   border:1px solid var(--line);border-radius:6px;padding:13px 16px;text-align:left;
   font-size:14.5px;transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease);
 }
@@ -389,10 +400,6 @@ footer .m{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;tex
 footer .m a{color:var(--muted);transition:color .25s}
 footer .m a:hover{color:var(--gold)}
 
-@media(max-width:700px){
-  .done-grid{grid-template-columns:1fr}
-  .done h3{font-size:clamp(22px,6vw,26px)}
-}
 @media(max-width:640px){
   body{font-size:16px}
   section{padding:84px 0}
@@ -403,6 +410,14 @@ footer .m a:hover{color:var(--gold)}
   .modal-id>div:last-child{min-width:0}
   .modal-id h3{font-size:clamp(22px,6.8vw,28px);overflow-wrap:break-word}
   .modal-id .who{font-size:11px;line-height:1.6}
+}
+@media(max-width:420px){
+  .quiz{padding:24px 20px}
+  .quiz .q-top{align-items:flex-start;flex-direction:column;gap:6px}
+  .quiz .q-opts{grid-template-columns:minmax(0,1fr)}
+  .quiz .q-foot{align-items:flex-start;flex-direction:column}
+  .quiz .q-next{width:100%;justify-content:center}
+  .bs-quotes{padding:24px 20px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -425,8 +440,7 @@ footer .m a:hover{color:var(--gold)}
       <a href="#mission">Миссия</a>
       <a href="#crew">Досье</a>
       <a href="#plan">Этапы</a>
-      <a href="#archive">Расследования</a>
-      <a href="#completed">Итоги</a>
+      <a href="#archive">Операции</a>
       <a href="#loot">Улики</a>
       <a href="#backstage">За кадром</a>
     </nav>
@@ -445,9 +459,9 @@ footer .m a:hover{color:var(--gold)}
       <span class="w">Сначала</span> <span class="w">был</span> <span class="w">вызов.</span><br>
       <span class="w gold">Потом</span> <span class="w gold">появились</span> <span class="w gold">мы.</span>
     </h1>
-    <p class="hero-sub"><b>Десять агентов. Одна миссия.</b><br>Десятки сложных процессов и ни одного повода сдаваться.</p>
+    <p class="hero-sub"><b>Десять агентов. Одна миссия. Ни одного повода сдаваться.</b></p>
     <div class="hero-cta">
-      <a class="btn btn-gold" href="#archive">Открыть расследования</a>
+      <a class="btn btn-gold" href="#archive">Открыть операции</a>
       <a class="btn btn-ghost" href="#crew">Кто в команде</a>
     </div>
   </div>
@@ -463,7 +477,7 @@ footer .m a:hover{color:var(--gold)}
 <section id="mission">
   <div class="wrap">
     <p class="sec-label rise">Файл 01 · Наша миссия</p>
-    <p class="statement rise">Мы превращаем <em>сложное</em> в понятное, <em>разрозненное</em> — в системное,<br>а <em>изменения</em> — в результат.</p>
+    <p class="statement rise">Мы <em>выстраиваем систему из хаоса</em>, объединяем разрозненное и превращаем идеи в <em>результат</em>.</p>
   </div>
 </section>
 
@@ -472,7 +486,7 @@ footer .m a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="sec-label rise">Файл 02 · Досье агентов</p>
     <h2 class="sec-title rise">Личные дела агентов</h2>
-    <p class="sec-lead rise">Десять человек. Разные характеры. Одна цель.</p>
+    <p class="sec-lead rise">Десять агентов. Разные характеры. Одна цель.</p>
     <div class="grid" id="crewGrid"><!-- карточки генерируются скриптом --></div>
   </div>
 </section>
@@ -482,7 +496,7 @@ footer .m a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="sec-label rise">Файл 03 · Сценарий операции</p>
     <h2 class="sec-title rise">Как мы работаем</h2>
-    <p class="sec-lead rise">Четыре этапа между идеей и режимом.<br>Каждый отработан до автоматизма — поэтому выглядит как удача.</p>
+    <p class="sec-lead rise">Четыре этапа между идеей и результатом.<br>Каждый отработан до автоматизма — поэтому выглядит как удача.</p>
     <div class="plan-wrap">
       <div class="plan-rail" aria-hidden="true"><div class="fill" id="railFill"></div></div>
       <div id="steps"><!-- шаги генерируются скриптом --></div>
@@ -494,28 +508,19 @@ footer .m a:hover{color:var(--gold)}
 <section id="archive">
   <div class="wrap">
     <p class="sec-label rise">Файл 04 · Материалы следствия</p>
-    <h2 class="sec-title rise">Проектные расследования</h2>
-    <p class="sec-lead rise">Сложные процессы. Реальные изменения. Каждое дело — рассекречено: откройте материалы.</p>
+    <h2 class="sec-title rise">Операции в работе</h2>
+    <p class="sec-lead rise">Каждое дело рассекречено.</p>
     <div class="archive-list" id="archiveList"><!-- дела генерируются скриптом --></div>
-  </div>
-</section>
-
-<!-- COMPLETED -->
-<section id="completed">
-  <div class="wrap">
-    <p class="sec-label rise">Файл 05 · Результат достигнут</p>
-    <h2 class="sec-title rise">Следствие установило</h2>
-    <p class="sec-lead rise">Команда не только ведёт проекты, но и доводит их до конца.</p>
-    <div class="done-grid" id="doneGrid"><!-- завершённые операции генерируются скриптом --></div>
   </div>
 </section>
 
 <!-- LOOT -->
 <section id="loot">
   <div class="wrap">
-    <p class="sec-label rise">Файл 06 · Аналитическая сводка</p>
-    <h2 class="sec-title rise">Цифры не лгут</h2>
-    <p class="sec-lead rise">Вердикт очевиден: команда работает на результат.</p>
+    <p class="sec-label rise">Файл 05 · Аналитическая сводка</p>
+    <h2 class="sec-title rise">Следствие установило</h2>
+    <p class="sec-lead rise">Команда работает на результат.</p>
+    <div class="result-grid" id="resultGrid"><!-- перенесённые результаты генерируются скриптом --></div>
     <div class="loot-grid" id="lootGrid"><!-- метрики генерируются скриптом --></div>
   </div>
 </section>
@@ -523,7 +528,7 @@ footer .m a:hover{color:var(--gold)}
 <!-- BACKSTAGE -->
 <section id="backstage">
   <div class="wrap">
-    <p class="sec-label rise">Файл 07 · За кадром</p>
+    <p class="sec-label rise">Файл 06 · За кадром</p>
     <h2 class="sec-title rise">Что осталось за кадром</h2>
     <p class="sec-lead rise">Живые моменты, забавные фразы и командные традиции.<br>Проверьте, насколько хорошо вы нас знаете.</p>
     <div class="backstage-grid">
