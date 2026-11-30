@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Архив ДУУ — Дело №2026</title>
-<meta name="description" content="Десять агентов. Одна миссия. Проектная команда новых ДЗО: личные дела, архив расследований, доказательства результата.">
+<title>Бюро особых проектов — Дело №2026</title>
+<meta name="description" content="Десять агентов. Одна миссия. Проектная команда новых ДЗО: личные дела, проектные расследования, доказательства результата.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23050100'/%3E%3Cpath transform='translate(3,2) scale(0.75)' fill='%23dfa54f' d='M12 3c-2 4-6 5.5-6 9a4.5 4.5 0 0 0 3.6 4.4L8 20h8l-1.6-3.6A4.5 4.5 0 0 0 18 12c0-3.5-4-5-6-9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,9 +12,9 @@
 <style>
 :root{
   /* primitive -> semantic -> component (OKLCH tiers) */
-  --p-bg:        oklch(0.08 0.012 45);
-  --p-bg-2:      oklch(0.16 0.012 45);
-  --p-bg-3:      oklch(0.22 0.014 50);
+  --p-bg:        oklch(0.115 0.012 45);
+  --p-bg-2:      oklch(0.185 0.012 45);
+  --p-bg-3:      oklch(0.25 0.014 50);
   --p-text:      oklch(0.83 0.02 85);
   --p-text-hi:   oklch(0.92 0.012 92);
   --p-gold:      oklch(0.76 0.115 78);
@@ -76,7 +76,7 @@ header.top{
 .brand{display:flex;align-items:baseline;gap:14px;min-width:0}
 .brand .t{font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:.04em;color:var(--ink-hi);text-transform:uppercase;white-space:nowrap}
 .brand .c{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
-nav.main{display:flex;gap:30px}
+nav.main{display:flex;gap:22px}
 nav.main a{
   font-family:var(--font-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);padding:6px 2px;position:relative;transition:color .25s var(--ease);
@@ -87,7 +87,8 @@ nav.main a::after{
 }
 nav.main a:hover,nav.main a:focus-visible{color:var(--ink-hi)}
 nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
-@media(max-width:720px){nav.main{display:none}.brand .c{display:none}}
+@media(max-width:1100px){nav.main{gap:14px}nav.main a{font-size:11px;letter-spacing:.1em}}
+@media(max-width:960px){nav.main{display:none}.brand .c{display:none}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -410,10 +411,12 @@ footer .m a:hover{color:var(--gold)}
       <span class="c">ДЕЛО № 2026</span>
     </a>
     <nav class="main" aria-label="Разделы">
+      <a href="#mission">Миссия</a>
       <a href="#crew">Досье</a>
-      <a href="#archive">Дела</a>
+      <a href="#plan">Этапы</a>
+      <a href="#archive">Расследования</a>
       <a href="#completed">Итоги</a>
-      <a href="#loot">Факты</a>
+      <a href="#loot">Улики</a>
       <a href="#backstage">За кадром</a>
     </nav>
   </div>
@@ -433,7 +436,7 @@ footer .m a:hover{color:var(--gold)}
     </h1>
     <p class="hero-sub"><b>Десять агентов. Одна миссия.</b><br>Десятки сложных процессов и ни одного повода сдаваться.</p>
     <div class="hero-cta">
-      <a class="btn btn-gold" href="#archive">Открыть архив дел</a>
+      <a class="btn btn-gold" href="#archive">Открыть расследования</a>
       <a class="btn btn-ghost" href="#crew">Кто в команде</a>
     </div>
   </div>
@@ -456,7 +459,7 @@ footer .m a:hover{color:var(--gold)}
 <!-- CREW -->
 <section id="crew" style="padding-top:0">
   <div class="wrap">
-    <p class="sec-label rise">Файл 02 · Архив ДУУ</p>
+    <p class="sec-label rise">Файл 02 · Досье агентов</p>
     <h2 class="sec-title rise">Личные дела агентов</h2>
     <p class="sec-lead rise">Десять человек. Разные характеры. Одна цель.</p>
     <div class="grid" id="crewGrid"><!-- карточки генерируются скриптом --></div>
@@ -481,7 +484,7 @@ footer .m a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="sec-label rise">Файл 04 · Материалы следствия</p>
     <h2 class="sec-title rise">Проектные расследования</h2>
-    <p class="sec-lead rise">Десять агентов. Сложные процессы. Реальные изменения. Каждое дело — рассекречено: откройте материалы.</p>
+    <p class="sec-lead rise">Сложные процессы. Реальные изменения. Каждое дело — рассекречено: откройте материалы.</p>
     <div class="archive-list" id="archiveList"><!-- дела генерируются скриптом --></div>
   </div>
 </section>
@@ -491,7 +494,7 @@ footer .m a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="sec-label rise">Файл 05 · Результат достигнут</p>
     <h2 class="sec-title rise">Архив операций</h2>
-    <p class="sec-lead rise">От сложных задач — к конкретным результатам. Команда не только ведёт проекты, но и доводит их до конца.</p>
+    <p class="sec-lead rise">От сложных задач — к конкретным результатам.<br>Команда не только ведёт проекты, но и доводит их до конца.</p>
     <div class="done-grid" id="doneGrid"><!-- завершённые операции генерируются скриптом --></div>
   </div>
 </section>
@@ -499,9 +502,9 @@ footer .m a:hover{color:var(--gold)}
 <!-- LOOT -->
 <section id="loot">
   <div class="wrap">
-    <p class="sec-label rise">Файл 06 · Факты</p>
-    <h2 class="sec-title rise">Доказательства</h2>
-    <p class="sec-lead rise">Не слова, а вещественные доказательства. Приобщены к делу.</p>
+    <p class="sec-label rise">Файл 06 · Аналитическая сводка</p>
+    <h2 class="sec-title rise">Цифры не лгут</h2>
+    <p class="sec-lead rise">Вердикт очевиден: команда работает на результат.</p>
     <div class="loot-grid" id="lootGrid"><!-- метрики генерируются скриптом --></div>
   </div>
 </section>
@@ -511,7 +514,7 @@ footer .m a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="sec-label rise">Файл 07 · За кадром</p>
     <h2 class="sec-title rise">Что осталось за кадром</h2>
-    <p class="sec-lead rise">Живые моменты, забавные фразы и командные традиции. Проверьте, насколько хорошо вы нас знаете.</p>
+    <p class="sec-lead rise">Живые моменты, забавные фразы и командные традиции.<br>Проверьте, насколько хорошо вы нас знаете.</p>
     <div class="backstage-grid">
       <div class="quiz rise" id="quiz"><!-- викторина генерируется скриптом --></div>
       <div class="bs-quotes rise" id="bsQuotes"><!-- мини-цитаты генерируются скриптом --></div>
