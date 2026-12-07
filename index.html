@@ -207,9 +207,9 @@ section{position:relative;padding:110px 0}
   font-family:var(--font-display);font-size:29px;font-weight:500;line-height:1;letter-spacing:.08em;color:var(--ink-hi);
 }
 .dossier-content{position:relative;margin-top:auto}
-.dossier .nick{font-family:var(--font-display);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-hi);line-height:1.05;white-space:nowrap}
+.dossier .nick{height:24px;display:flex;align-items:center;font-family:var(--font-display);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-hi);line-height:1.05;white-space:nowrap}
 .dossier .nick.long{font-size:18px;letter-spacing:.01em}
-.dossier .desc{margin-top:9px;font-size:13.5px;color:var(--ink);line-height:1.5}
+.dossier .desc{min-height:81px;margin-top:9px;font-size:13.5px;color:var(--ink);line-height:1.5}
 .dossier .open-hint{margin-top:16px;padding-top:14px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-top:1px dashed color-mix(in oklch,var(--line) 75%,transparent)}
 
 /* agent modal */
@@ -333,6 +333,10 @@ dialog.agent-modal::backdrop{background:rgba(5,1,0,.75);backdrop-filter:blur(6px
   background:linear-gradient(170deg, color-mix(in oklch, var(--bg) 85%, transparent), transparent);
   transition:border-color .3s var(--ease), transform .3s var(--ease);
 }
+.loot.emphasis{
+  border-color:color-mix(in oklch,var(--gold) 38%,var(--line));
+  background:linear-gradient(145deg,color-mix(in oklch,var(--gold) 7%,transparent),transparent 72%);
+}
 .loot:hover{border-color:color-mix(in oklch, var(--gold) 50%, transparent);transform:translateY(-4px)}
 .loot .val{
   min-height:48px;display:flex;align-items:center;
@@ -344,17 +348,33 @@ dialog.agent-modal::backdrop{background:rgba(5,1,0,.75);backdrop-filter:blur(6px
 @media(min-width:680px){
   .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .loot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .loot:last-child{grid-column:1/-1;width:calc((100% - 16px)/2);justify-self:center}
-}
-@media(min-width:900px){
-  .loot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .loot:last-child{grid-column:2;width:auto;justify-self:stretch}
 }
 @media(min-width:1100px){
   .loot-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
   .loot{grid-column:span 3}
-  .loot:nth-child(n+5){grid-column:span 4}
+  .loot:nth-child(n+5){grid-column:span 6}
 }
+
+/* ---------- qualitative achievements ---------- */
+.achievement-grid{
+  margin-top:56px;padding-top:48px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch;
+}
+.achievement{
+  min-width:0;border:1px solid var(--line);border-radius:6px;padding:30px;
+  background:linear-gradient(160deg,color-mix(in oklch,var(--bg) 76%,transparent),transparent);
+}
+.achievement-kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.achievement h3{
+  margin-top:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.4vw,44px);
+  line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-hi);
+}
+.achievement-desc{margin-top:18px;max-width:48ch;font-size:16px;line-height:1.55;color:var(--ink)}
+.achievement ul{margin-top:26px;display:grid;gap:12px;list-style:none}
+.achievement li{position:relative;padding-left:20px;font-size:14px;line-height:1.55;color:var(--muted)}
+.achievement li::before{content:"";position:absolute;left:0;top:.78em;width:8px;height:1px;background:var(--gold)}
+@media(min-width:900px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.achievement{padding:24px 22px}}
 
 /* ---------- backstage / quiz ---------- */
 .backstage-grid{margin-top:56px;display:grid;gap:24px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
@@ -459,7 +479,7 @@ footer .m a:hover{color:var(--gold)}
       <span class="w">Сначала</span> <span class="w">был</span> <span class="w">вызов.</span><br>
       <span class="w gold">Потом</span> <span class="w gold">появились</span> <span class="w gold">мы.</span>
     </h1>
-    <p class="hero-sub"><b>Десять агентов. Одна миссия. Ни одного повода сдаваться.</b></p>
+    <p class="hero-sub"><b>Трансформируем процессы дочерних компаний, объединяя бизнес, методологию и технологии.</b></p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#archive">Открыть операции</a>
       <a class="btn btn-ghost" href="#crew">Кто в команде</a>
@@ -486,7 +506,7 @@ footer .m a:hover{color:var(--gold)}
   <div class="wrap">
     <p class="sec-label rise">Файл 02 · Досье агентов</p>
     <h2 class="sec-title rise">Личные дела агентов</h2>
-    <p class="sec-lead rise">Десять агентов. Разные характеры. Одна цель.</p>
+    <p class="sec-lead rise">Десять агентов. Одна миссия. Ни одного повода сдаваться.</p>
     <div class="grid" id="crewGrid"><!-- карточки генерируются скриптом --></div>
   </div>
 </section>
@@ -522,6 +542,7 @@ footer .m a:hover{color:var(--gold)}
     <p class="sec-lead rise">Команда работает на результат.</p>
     <div class="result-grid" id="resultGrid"><!-- перенесённые результаты генерируются скриптом --></div>
     <div class="loot-grid" id="lootGrid"><!-- метрики генерируются скриптом --></div>
+    <div class="achievement-grid" id="achievementGrid"><!-- новые достижения генерируются скриптом --></div>
   </div>
 </section>
 
